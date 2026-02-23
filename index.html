@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f3a3a" />
+  <title>SУИДPSΞ SǪЦДD – ИΞΞT | Where minds connect to conquer NEET</title>
+  <meta name="description" content="Synapse Squad – NEET: Mentorship, guidance, notes, and study material to make NEET aspirants battle-ready." />
+
+  <style>
+    :root{
+      --bg0:#061616;
+      --bg1:#083737;
+      --bg2:#0e5a59;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --stroke: rgba(255,255,255,.16);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --muted2: rgba(255,255,255,.58);
+      --accent:#33e6d2;
+      --accent2:#7bf7c1;
+      --warn:#ffd37a;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% 10%, rgba(51,230,210,.25), transparent 60%),
+        radial-gradient(1000px 800px at 85% 0%, rgba(123,247,193,.18), transparent 60%),
+        radial-gradient(900px 700px at 70% 80%, rgba(255,211,122,.15), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1) 50%, var(--bg0));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit}
+    .container{max-width:1120px;margin:0 auto;padding:24px}
+
+    /* Top Nav */
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.10));
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;
+      padding:14px 24px;
+      max-width:1120px;margin:0 auto;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;text-decoration:none;
+    }
+    .brand-badge{
+      width:42px;height:42px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(51,230,210,.22), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.14);
+      display:grid;place-items:center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      overflow:hidden;
+    }
+    .brand-badge img{width:100%;height:100%;object-fit:cover}
+    .brand-title{line-height:1.05}
+    .brand-title b{display:block;font-size:14px;letter-spacing:.4px}
+    .brand-title span{display:block;font-size:12px;color:var(--muted2)}
+    .nav-links{
+      display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .nav-links a{
+      text-decoration:none;
+      padding:8px 10px;border-radius:10px;
+      border:1px solid transparent;
+    }
+    .nav-links a:hover{
+      border-color: rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+    }
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      text-decoration:none;
+      font-weight:700;
+      box-shadow: 0 14px 30px rgba(0,0,0,.20);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      user-select:none;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.28)}
+    .btn-primary{
+      border-color: rgba(51,230,210,.45);
+      background: linear-gradient(135deg, rgba(51,230,210,.20), rgba(123,247,193,.10));
+    }
+    .btn-primary:hover{border-color: rgba(51,230,210,.70)}
+    .btn-small{padding:10px 12px;border-radius:12px;font-weight:700;font-size:13px}
+
+    /* Hero */
+    .hero{
+      padding:44px 0 18px;
+      position:relative;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 960px){
+      .hero-grid{grid-template-columns:1fr}
+    }
+
+    .hero-left{
+      padding:28px;
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-left::before{
+      content:"";
+      position:absolute;inset:-2px;
+      background:
+        radial-gradient(700px 280px at 20% 20%, rgba(51,230,210,.18), transparent 55%),
+        radial-gradient(600px 260px at 80% 30%, rgba(123,247,193,.14), transparent 55%);
+      pointer-events:none;
+    }
+    .hero-left > *{position:relative}
+
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.18);
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.2px;
+    }
+    .pill b{color:var(--text)}
+    h1{
+      margin:14px 0 8px;
+      font-size: 42px;
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    @media (max-width: 520px){
+      h1{font-size:34px}
+    }
+    .slogan{
+      margin:10px 0 18px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+    .slogan .tagline{
+      display:inline-block;
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      color: var(--text);
+      font-weight:800;
+      letter-spacing:.4px;
+    }
+
+    .hero-actions{
+      display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+      margin-top:18px;
+    }
+    .mini{
+      color:var(--muted2);
+      font-size:12px;
+      margin-top:12px;
+      line-height:1.5;
+    }
+
+    /* Right hero card */
+    .hero-right{
+      padding:22px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-right::after{
+      content:"";
+      position:absolute;inset:-40px -80px auto auto;
+      width:240px;height:240px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(51,230,210,.24), transparent 60%);
+      filter: blur(2px);
+      pointer-events:none;
+    }
+
+    .logo-row{
+      display:flex;align-items:center;gap:14px;
+      margin-bottom:14px;
+    }
+    .logo-big{
+      width:78px;height:78px;border-radius:22px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .logo-big img{width:100%;height:100%;object-fit:cover}
+    .who{
+      display:flex;flex-direction:column;gap:4px;
+    }
+    .who b{font-size:16px}
+    .who span{font-size:13px;color:var(--muted2)}
+    .founder{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:16px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.55;
+    }
+    .founder b{color:var(--text)}
+    .stats{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:10px;
+    }
+    .stat{
+      padding:12px 14px;border-radius:16px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .stat b{display:block;font-size:14px}
+    .stat span{display:block;font-size:12px;color:var(--muted2);margin-top:2px}
+
+    /* Sections */
+    section{padding:18px 0}
+    .section-title{
+      display:flex;align-items:end;justify-content:space-between;gap:14px;
+      margin:22px 0 10px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:22px;
+      letter-spacing:-.3px;
+    }
+    .section-title p{
+      margin:0;color:var(--muted2);font-size:13px;max-width:520px;
+    }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 960px){
+      .grid3{grid-template-columns:1fr}
+    }
+
+    .card{
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      padding:18px;
+      box-shadow: 0 16px 45px rgba(0,0,0,.18);
+      position:relative;
+      overflow:hidden;
+    }
+    .card:hover{
+      border-color: rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+    }
+    .card h3{margin:10px 0 8px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+    .icon{
+      width:42px;height:42px;border-radius:16px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg, rgba(51,230,210,.18), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.14);
+      font-size:18px;
+      box-shadow: 0 12px 22px rgba(0,0,0,.18);
+    }
+
+    /* Benefits */
+    .benefits{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+      align-items:start;
+    }
+    @media (max-width: 960px){
+      .benefits{grid-template-columns:1fr}
+    }
+    .list{
+      display:flex;flex-direction:column;gap:10px;
+      margin-top:10px;
+    }
+    .li{
+      display:flex;gap:12px;align-items:flex-start;
+      padding:12px 14px;
+      border-radius:16px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .tick{
+      width:26px;height:26px;border-radius:10px;
+      background: rgba(51,230,210,.20);
+      border:1px solid rgba(51,230,210,.35);
+      display:grid;place-items:center;
+      flex:0 0 auto;
+      margin-top:2px;
+    }
+    .li b{display:block;font-size:14px}
+    .li span{display:block;color:var(--muted);font-size:12.6px;line-height:1.55;margin-top:2px}
+
+    /* Custom "Images" */
+    .svg-wrap{
+      border-radius: var(--radius);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 16px 45px rgba(0,0,0,.18);
+      position:relative;
+    }
+    .svg-caption{
+      padding:12px 14px;
+      border-top:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size:12.5px;
+      background: rgba(0,0,0,.18);
+    }
+
+    /* CTA */
+    .cta{
+      margin-top:16px;
+      padding:22px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(51,230,210,.18), rgba(123,247,193,.10), rgba(255,211,122,.10));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: var(--shadow);
+      display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    }
+    .cta b{font-size:16px}
+    .cta span{display:block;color:rgba(255,255,255,.82);font-size:13px;margin-top:4px;max-width:720px;line-height:1.55}
+
+    /* Footer */
+    footer{
+      padding:20px 0 30px;
+      color:var(--muted2);
+      font-size:12px;
+      border-top:1px solid rgba(255,255,255,.08);
+      margin-top:22px;
+    }
+    .foot-grid{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    }
+
+    /* Reveal animation */
+    .reveal{opacity:0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease;}
+    .reveal.show{opacity:1; transform: translateY(0);}
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Synapse Squad NEET">
+        <div class="brand-badge" title="Synapse Squad – NEET">
+          <!-- Put your logo in same folder as index.html and name it synapse-logo.png -->
+          <img src="synapse-logo.png" alt="Synapse Squad NEET Logo" />
+        </div>
+        <div class="brand-title">
+          <b>SУИДPSΞ SǪЦДD – ИΞΞT 🩺🧬</b>
+          <span>Mentorship • Notes • Guidance • Discipline</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">What we provide</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#qualities">Qualities</a>
+        <a href="#join">Join</a>
+        <a class="btn btn-primary btn-small" href="https://t.me/+MthQw2tzEeMxODc1" target="_blank" rel="noopener">
+          Join Telegram
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-grid">
+        <div class="hero-left reveal">
+          <div class="pill">
+            <span aria-hidden="true">⚡</span>
+            <span><b>Battle-ready NEET</b> community for serious aspirants</span>
+          </div>
+
+          <h1>
+            Synapse Squad – NEET<br/>
+            <span style="color: var(--accent);">Study smart.</span> Stay consistent. Conquer NEET.
+          </h1>
+
+          <div class="slogan">
+            Our slogan:
+            <div class="tagline">ᴡʜᴇʀᴇ ᴍɪɴᴅꜱ ᴄᴏɴɴᴇᴄᴛ ᴛᴏ ᴄᴏɴQᴜᴇʀ ɴᴇᴇᴛ.</div>
+            <p style="margin:12px 0 0; color: var(--muted);">
+              We provide <b>guidance, mentorship, notes</b> and other study materials — and we build
+              a focused environment to make every aspirant ready to <b>battle NEET</b>.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://t.me/+MthQw2tzEeMxODc1" target="_blank" rel="noopener">
+              <span aria-hidden="true">🚀</span> Join the Telegram Group
+            </a>
+            <a class="btn" href="#benefits">
+              <span aria-hidden="true">✅</span> See Benefits
+            </a>
+            <a class="btn" href="#services">
+              <span aria-hidden="true">📚</span> What We Provide
+            </a>
+          </div>
+
+          <div class="mini">
+            <b>Founder:</b> Faaiz Fauzan • A community built for disciplined learning, clarity, and consistent improvement.
+          </div>
+        </div>
+
+        <div class="hero-right reveal">
+          <div class="logo-row">
+            <div class="logo-big" aria-hidden="true">
+              <img src="synapse-logo.png" alt="Logo large" />
+            </div>
+            <div class="who">
+              <b>Real Support + Real Materials</b>
+              <span>Mentorship, notes, strategy, daily direction, and motivation—without distraction.</span>
+            </div>
+          </div>
+
+          <div class="founder">
+            <b>Message from the Founder:</b><br/>
+            I’m <b>Faaiz Fauzan</b>. This platform is made to help NEET aspirants grow with
+            the right mindset, the right plan, and the right support.
+            We don’t just share content — we build <b>clarity, confidence, and consistency</b>.
+          </div>
+
+          <div class="stats" aria-label="Highlights">
+            <div class="stat">
+              <b>📌 Structured Notes</b>
+              <span>Concept-based + exam-focused</span>
+            </div>
+            <div class="stat">
+              <b>🧠 Mentorship</b>
+              <span>Guidance + accountability</span>
+            </div>
+            <div class="stat">
+              <b>🎯 NEET Strategy</b>
+              <span>Revision + mock approach</span>
+            </div>
+            <div class="stat">
+              <b>⚔️ Battle Mindset</b>
+              <span>Discipline beats motivation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-title">
+        <h2 class="reveal">About SУИДPSΞ SǪЦДD – ИΞΞT</h2>
+        <p class="reveal">A study community that connects minds and builds NEET-ready warriors through guidance, materials, and consistency.</p>
+      </div>
+
+      <div class="grid3">
+        <div class="card reveal">
+          <div class="icon">🧬</div>
+          <h3>Purpose-driven learning</h3>
+          <p>
+            We focus on what matters for NEET: clear concepts, high-yield points, correct practice,
+            and a system that keeps you moving forward—even when motivation drops.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🩺</div>
+          <h3>Mentorship mindset</h3>
+          <p>
+            Guidance isn’t just “tips”. It’s a plan: how to revise, what to prioritise, how to avoid common mistakes,
+            and how to stay consistent like a serious aspirant.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">⚡</div>
+          <h3>Battle-ready community</h3>
+          <p>
+            We build a serious, supportive environment where aspirants don’t feel alone.
+            You get direction, resources, and encouragement—without the chaos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-title">
+        <h2 class="reveal">What We Provide</h2>
+        <p class="reveal">Everything an aspirant needs to prepare with clarity and confidence.</p>
+      </div>
+
+      <div class="grid3">
+        <div class="card reveal">
+          <div class="icon">📚</div>
+          <h3>Notes & Study Materials</h3>
+          <p>
+            Chapter-wise notes, quick revision sheets, important lines, diagrams summaries,
+            and exam-focused concept explanations for fast recall.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🧠</div>
+          <h3>Guidance & Strategy</h3>
+          <p>
+            Smart timetable planning, revision cycles, topic priority, mistakes analysis,
+            and realistic NEET approach for better scores.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🤝</div>
+          <h3>Mentorship & Support</h3>
+          <p>
+            A supportive ecosystem where you can stay accountable, stay consistent, and
+            get direction whenever your preparation feels stuck.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section id="benefits">
+      <div class="section-title">
+        <h2 class="reveal">Benefits of Joining (Point-wise)</h2>
+        <p class="reveal">Clear outcomes you’ll get after joining our Telegram community.</p>
+      </div>
+
+      <div class="benefits">
+        <div class="card reveal">
+          <h3 style="margin:0 0 8px;">What you gain</h3>
+          <p style="margin:0;color:var(--muted);line-height:1.6;">
+            These benefits are designed to help you stay ahead, revise better, and feel more confident before the exam.
+          </p>
+
+          <div class="list" role="list">
+            <div class="li" role="listitem">
+              <div class="tick" aria-hidden="true">✓</div>
+              <div>
+                <b>Structured learning path</b>
+                <span>Stop random studying — follow a guided and organized preparation flow.</span>
+              </div>
+            </div>
+
+            <div class="li" role="listitem">
+              <div class="tick" aria-hidden="true">✓</div>
+              <div>
+                <b>High-yield notes & revision sheets</b>
+                <span>Fast revision support for Biology, Chemistry, and Physics — made for NEET mindset.</span>
+              </div>
+            </div>
+
+            <div class="li" role="listitem">
+              <div class="tick" aria-hidden="true">✓</div>
+              <div>
+                <b>Mentorship-driven consistency</b>
+                <span>Build discipline and momentum so preparation doesn’t break in tough days.</span>
+              </div>
+            </div>
+
+            <div class="li" role="listitem">
+              <div class="tick" aria-hidden="true">✓</div>
+              <div>
+                <b>Strategy + smart planning</b>
+                <span>Understand what to revise, how much to practice, and how to improve score step-by-step.</span>
+              </div>
+            </div>
+
+            <div class="li" role="listitem">
+              <div class="tick" aria-hidden="true">✓</div>
+              <div>
+                <b>Battle-ready mindset</b>
+                <span>Confidence, clarity, and calm — so you can perform under pressure.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom illustration (SVG) so the site looks real without external images -->
+        <div class="svg-wrap reveal" aria-label="Study roadmap illustration">
+          <svg viewBox="0 0 820 520" width="100%" height="auto" role="img" aria-label="NEET roadmap illustration">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="rgba(51,230,210,.45)"/>
+                <stop offset=".55" stop-color="rgba(123,247,193,.22)"/>
+                <stop offset="1" stop-color="rgba(255,255,255,.05)"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" x2="1" y1="1" y2="0">
+                <stop offset="0" stop-color="rgba(255,211,122,.18)"/>
+                <stop offset="1" stop-color="rgba(255,255,255,.06)"/>
+              </linearGradient>
+              <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="12"/>
+              </filter>
+            </defs>
+
+            <rect x="0" y="0" width="820" height="520" fill="rgba(255,255,255,.04)"/>
+            <circle cx="160" cy="140" r="110" fill="rgba(51,230,210,.22)" filter="url(#blur)"/>
+            <circle cx="640" cy="90" r="120" fill="rgba(123,247,193,.18)" filter="url(#blur)"/>
+            <circle cx="610" cy="420" r="140" fill="rgba(255,211,122,.14)" filter="url(#blur)"/>
+
+            <!-- Roadmap path -->
+            <path d="M120 410 C 210 300, 280 310, 360 250 C 430 200, 520 210, 580 160 C 650 105, 700 130, 740 90"
+                  fill="none" stroke="rgba(255,255,255,.28)" stroke-width="10" stroke-linecap="round"/>
+
+            <!-- Steps -->
+            <g font-family="ui-sans-serif, system-ui" fill="white">
+              <g>
+                <circle cx="120" cy="410" r="20" fill="url(#g1)" stroke="rgba(255,255,255,.18)"/>
+                <text x="150" y="418" font-size="18" fill="rgba(255,255,255,.86)">Start: Basics + Routine</text>
+              </g>
+              <g>
+                <circle cx="300" cy="300" r="20" fill="url(#g1)" stroke="rgba(255,255,255,.18)"/>
+                <text x="330" y="308" font-size="18" fill="rgba(255,255,255,.86)">Concept Clarity + Notes</text>
+              </g>
+              <g>
+                <circle cx="470" cy="220" r="20" fill="url(#g2)" stroke="rgba(255,255,255,.18)"/>
+                <text x="500" y="228" font-size="18" fill="rgba(255,255,255,.86)">Practice + Mistake Fixing</text>
+              </g>
+              <g>
+                <circle cx="610" cy="150" r="20" fill="url(#g2)" stroke="rgba(255,255,255,.18)"/>
+                <text x="640" y="158" font-size="18" fill="rgba(255,255,255,.86)">Revision Cycles</text>
+              </g>
+              <g>
+                <circle cx="740" cy="90" r="22" fill="rgba(51,230,210,.34)" stroke="rgba(255,255,255,.20)"/>
+                <text x="510" y="92" font-size="20" fill="rgba(255,255,255,.92)">NEET: Calm + Confident Execution</text>
+              </g>
+            </g>
+
+            <!-- Decorative cards -->
+            <g>
+              <rect x="62" y="50" rx="18" ry="18" width="260" height="110" fill="rgba(0,0,0,.20)" stroke="rgba(255,255,255,.12)"/>
+              <text x="88" y="88" font-size="20" fill="rgba(255,255,255,.92)">📌 Smart Study</text>
+              <text x="88" y="118" font-size="14" fill="rgba(255,255,255,.70)">Plan • Practice • Revise</text>
+              <text x="88" y="144" font-size="14" fill="rgba(255,255,255,.70)">Track mistakes weekly</text>
+            </g>
+
+            <g>
+              <rect x="520" y="300" rx="18" ry="18" width="260" height="130" fill="rgba(0,0,0,.20)" stroke="rgba(255,255,255,.12)"/>
+              <text x="548" y="338" font-size="20" fill="rgba(255,255,255,.92)">🧠 Mentorship</text>
+              <text x="548" y="368" font-size="14" fill="rgba(255,255,255,.70)">Guidance + Accountability</text>
+              <text x="548" y="394" font-size="14" fill="rgba(255,255,255,.70)">Consistency over motivation</text>
+              <text x="548" y="420" font-size="14" fill="rgba(255,255,255,.70)">Battle-ready mindset</text>
+            </g>
+          </svg>
+          <div class="svg-caption">
+            A simple roadmap: basics → concepts → practice → revision → NEET execution.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUALITIES -->
+    <section id="qualities">
+      <div class="section-title">
+        <h2 class="reveal">Qualities of Our Group</h2>
+        <p class="reveal">What makes Synapse Squad feel like a real support system — not just another “notes group”.</p>
+      </div>
+
+      <div class="grid3">
+        <div class="card reveal">
+          <div class="icon">🧭</div>
+          <h3>Direction over confusion</h3>
+          <p>We help you avoid “what should I do today?” stress by giving a clear approach and priorities.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🧩</div>
+          <h3>Concept-first approach</h3>
+          <p>We push understanding first, then practice — so you don’t forget easily and your MCQs improve naturally.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">📈</div>
+          <h3>Progress mindset</h3>
+          <p>Small daily improvements compound. We focus on revision loops, mistake fixing, and confidence building.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🛡️</div>
+          <h3>Serious + supportive community</h3>
+          <p>Aspirants feel safe to learn, ask, and improve. Less noise, more focus.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">⏱️</div>
+          <h3>Exam-focused discipline</h3>
+          <p>NEET is a marathon — we develop routine, revision habits, and calm performance under pressure.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🏁</div>
+          <h3>Battle-ready energy</h3>
+          <p>We treat NEET like a goal worth training for — strategy, mindset, and execution.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN / CTA -->
+    <section id="join">
+      <div class="cta reveal">
+        <div>
+          <b>Ready to join Synapse Squad – NEET?</b>
+          <span>
+            Click the button to enter the Telegram group. Start learning with guidance, notes, and a disciplined study atmosphere.
+          </span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://t.me/+MthQw2tzEeMxODc1" target="_blank" rel="noopener">
+            🩺 Join Telegram Now
+          </a>
+          <a class="btn" href="#top">⬆ Back to Top</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-grid">
+        <div>© <span id="year"></span> Synapse Squad – NEET • Founder: Faaiz Fauzan</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-small" href="https://t.me/+MthQw2tzEeMxODc1" target="_blank" rel="noopener">Telegram ↗</a>
+          <span style="color:rgba(255,255,255,.45)">where minds connect to conquer NEET</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Smooth anchor scrolling (native works in modern browsers, this improves offset feel)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click", (e)=>{
+        const id = a.getAttribute("href");
+        if(!id || id === "#") return;
+        const el = document.querySelector(id);
+        if(!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
+
+    // Reveal on scroll
+    const els = Array.from(document.querySelectorAll(".reveal"));
+    const io = new IntersectionObserver((entries)=>{
+      for(const entry of entries){
+        if(entry.isIntersecting){
+          entry.target.classList.add("show");
+          io.unobserve(entry.target);
+        }
+      }
+    }, {threshold: .12});
+    els.forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
